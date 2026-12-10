@@ -7,7 +7,7 @@ let e_is_shown = false;
 
 document.getElementById('iemail').addEventListener("click", function(){
     let demail = document.getElementById('demail');
-    let msg = "xnejnaxnefuhuounz" + "@" + "tznvy.pbz<oe>" + "fuhounz.xnejnaxne@fg.bith.qr";
+    let msg = "xnejnaxnefuhounz" + "@" + "tznvy.pbz";
     demail.innerHTML = rot13(msg);
     demail.style.opacity = e_is_shown ? 0 : 1;
     e_is_shown = !e_is_shown;
@@ -27,7 +27,9 @@ window.addEventListener('scroll', function() {
 
 document.getElementById('menu-toggle').addEventListener('click', function(){
     const menu = document.getElementById('mobile-menu');
-    menu.classList.toggle('open');
+    const open = menu.classList.toggle('open');
+    menu.hidden = !open;
+    this.setAttribute('aria-expanded', open);
 });
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -49,6 +51,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Hide the menu after clicking a link
                 if (menu.classList.contains('open')) {
                     menu.classList.remove('open');
+                    menu.hidden = true;
+                    document.getElementById('menu-toggle').setAttribute('aria-expanded', false);
                 }
             }
         });
@@ -67,7 +71,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const projectCard = this.closest('.project-card');
             const projectDetails = projectCard.querySelector('.project-details').innerHTML;
             const projectTitle = projectCard.querySelector('h4').textContent;
-            const projectImage = projectCard.querySelector('img').outerHTML;
+            const projectImage = projectCard.querySelector('img')?.outerHTML ?? '';
             const projectBrief = projectCard.querySelector('.project-brief').innerHTML;
             const projectTools = projectCard.querySelector('.project-tools').textContent;
 
@@ -119,28 +123,6 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 });
-
-const dhead = document.getElementById('dhead');
-const img = document.querySelector('#dpic img');
-const images = ['assets/me.jpg', 'assets/me2.png'];
-let currentIndex = 0;
-
-function switchImage() {
-    img.style.opacity = '0';
-    setTimeout(() => {
-        currentIndex = (currentIndex + 1) % images.length;
-        img.src = images[currentIndex];
-        img.style.opacity = '1';
-    }, 300);
-}
-
-dhead.addEventListener('click', function(event) {
-    // Prevent the click from triggering on child links
-    if (event.target.tagName.toLowerCase() !== 'a' && !event.target.closest('a')) {
-        switchImage();
-    }
-});
-
 
 document.addEventListener('DOMContentLoaded', function() {
     const tabButtons = document.querySelectorAll('.tab-button');
